@@ -144,7 +144,7 @@ def build() -> None:
                     "jobTitle": "Photographer",
                     "url": main_site,
                     "email": contact["photo"],
-                    "sameAs": [contact["instagram"], main_site, "https://link.c2coder.eu", "https://qr.c2coder.eu"],
+                    "sameAs": [contact["instagram"], main_site, "https://qr.c2coder.eu"],
                 },
                 {
                     "@type": "ImageGallery",
