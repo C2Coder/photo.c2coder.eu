@@ -1,100 +1,71 @@
 {% extends "base.html" %}
 {% block main %}
-    <section id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="tag-label">{{ site.hero.eyebrow }}</p>
-          <h1>{{ site.hero.headline }}</h1>
-          <div class="hero-body">
-            {% for paragraph in site.hero.body %}
-            <p>{{ paragraph }}</p>
-            {% endfor %}
-          </div>
-          <div class="cta-row">
-            <a href="{{ site.hero.primary.href }}" class="btn btn-solid">{{ site.hero.primary.label }}</a>
-            <a href="{{ site.hero.secondary.href }}" target="_blank" rel="noopener" class="btn btn-line">{{ site.hero.secondary.label }}</a>
-          </div>
-        </div>
-        <aside class="spec-box">
-          <p class="spec-box-label">Behind the lens</p>
-          {% for item in site.hero.highlights %}
-          <div class="spec-row">
-            <span class="spec-key">{{ item.title }}</span>
-            <span class="spec-val">{{ item.text }}</span>
-          </div>
-          {% endfor %}
-        </aside>
-      </div>
-    </section>
+<section class="hero" id="home">
+  <div>
+    <h1>{{ site.hero.headline }}</h1>
+    {% for paragraph in site.hero.body %}<p class="lead">{{ paragraph }}</p>
+    {% endfor %}
+    <div class="btns">
+      <a href="{{ site.hero.primary.href }}" class="btn primary">{{ site.hero.primary.label }}</a>
+      <a href="{{ site.hero.secondary.href }}" target="_blank" rel="noopener" class="btn">{{ site.hero.secondary.label }}</a>
+    </div>
+  </div>
+  <aside class="panel">
+    <h2>Behind the lens</h2>
+    <dl class="rows text">
+      {% for item in site.hero.highlights %}<dt>{{ item.title }}</dt><dd>{{ item.text }}</dd>
+      {% endfor %}
+    </dl>
+  </aside>
+</section>
 
-    <section id="portfolio">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-tag">Portfolio</span>
-          <h2>{{ site.sections.portfolio.title }}</h2>
-          <p>{{ site.sections.portfolio.intro }}</p>
-        </div>
-        <div class="log-list">
-          {% for project in projects.projects %}
-          <article class="log-entry">
-            <div class="log-meta">
-              <img
-                class="log-thumb"
-                src="{{ site.cdn }}/rolls/{{ project.slug }}/thumb/{{ project.image }}"
-                alt="{{ project.title }} - {{ project.place }}"
-                width="{{ project.sizes[project.image][0] }}" height="{{ project.sizes[project.image][1] }}"
-                loading="lazy"
-                onclick='openRoll({{ project | tojson }})'>
-              <span class="log-id">ROLL {{ "%03d"|format(loop.index) }}</span>
-              <div class="tag-row">
-                <span class="chip">{{ project.date|dmy }}</span>
-                <span class="chip">{{ project.place }}</span>
-              </div>
-            </div>
-            <div>
-              <div class="log-entry-title-row">
-                <h3>{{ project.title }}</h3>
-              </div>
-              <p>{{ project.description }}</p>
-              <button type="button" class="entry-link" onclick='openRoll({{ project | tojson }})'>open roll →</button>
-              {% if project.album %}<a class="entry-link entry-link-album" href="/albums/{{ project.album }}/">full album →</a>{% endif %}
-            </div>
-          </article>
-          {% endfor %}
+<section id="portfolio">
+  <div class="head">
+    <h2 class="title">{{ site.sections.portfolio.title }}</h2>
+    <p class="lead">{{ site.sections.portfolio.intro }}</p>
+  </div>
+  <div class="cards">
+    {% for project in projects.projects %}
+    <article class="card">
+      <button type="button" class="draw photo" aria-label="Open {{ project.title | e }}" onclick='openRoll({{ project | tojson }})'>
+        <img
+          src="{{ site.cdn }}/rolls/{{ project.slug }}/thumb/{{ project.image }}"
+          alt="{{ project.title }} - {{ project.place }}"
+          width="{{ project.sizes[project.image][0] }}" height="{{ project.sizes[project.image][1] }}"
+          loading="lazy">
+      </button>
+      <div>
+        <span class="small">ROLL {{ "%03d"|format(loop.index) }} · {{ project.date|dmy }}{% if project.place %} · {{ project.place }}{% endif %}</span>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <div class="links">
+          <button type="button" class="lnk" onclick='openRoll({{ project | tojson }})'>open roll →</button>
+          {% if project.album %}<a href="/albums/{{ project.album }}/">full album →</a>{% endif %}
         </div>
       </div>
-    </section>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-    <section id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-tag">About</span>
-          <h2>{{ site.sections.about.title }}</h2>
-          <p>{{ site.sections.about.intro }}</p>
-        </div>
-        <div class="hero-body" style="max-width: 62ch;">
-          {% for paragraph in site.about %}
-          <p>{{ paragraph }}</p>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
+<section id="about">
+  <div class="head">
+    <h2 class="title">{{ site.sections.about.title }}</h2>
+    <p class="lead">{{ site.sections.about.intro }}</p>
+    {% for paragraph in site.about %}<p class="lead">{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+</section>
 
-    <section id="contact">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-tag">Contact</span>
-          <h2>{{ site.contactHeading }}</h2>
-          <p>{{ site.contactLead }}</p>
-        </div>
-        <div class="term-panel">
-          <div class="term-bar"><span></span><span></span><span></span></div>
-          <div class="term-body">
-            <p class="term-line"><span class="prompt">$</span>mailto <a href="mailto:{{ site.shared.contact.photo }}">{{ site.shared.contact.photo }}</a></p>
-            <p class="term-line"><span class="prompt">$</span>open <a href="{{ site.shared.contact.instagram }}" target="_blank" rel="noopener">instagram</a><span class="cursor-blink"></span></p>
-            <p class="term-line note"># {{ site.contactNote }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="contact">
+  <div class="head">
+    <h2 class="title">{{ site.contactHeading }}</h2>
+    <p class="lead">{{ site.contactLead }}</p>
+  </div>
+  <div class="lcd">
+    <p><i>$</i>mailto <a href="mailto:{{ site.shared.contact.photo }}">{{ site.shared.contact.photo }}</a></p>
+    <p><i>$</i>open <a href="{{ site.shared.contact.instagram }}" target="_blank" rel="noopener">instagram</a></p>
+    <p class="dim"># {{ site.contactNote }}</p>
+  </div>
+</section>
 {% endblock %}

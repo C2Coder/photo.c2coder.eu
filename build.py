@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import shutil
@@ -37,6 +38,12 @@ def write_seo_files(base: str, paths: list[str]) -> None:
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
         encoding="utf-8",
     )
+
+
+def asset_version() -> str:
+    """Goes into ?v= of css/js links, so a deploy is never mixed with cached files."""
+    files = sorted(f for f in (ROOT / "static").rglob("*") if f.suffix in (".css", ".js"))
+    return hashlib.sha1(b"".join(f.read_bytes() for f in files)).hexdigest()[:8]
 
 
 def human_size(size: int) -> str:
@@ -83,6 +90,7 @@ def build() -> None:
     DIST.mkdir(parents=True, exist_ok=True)
 
     env = Environment(loader=FileSystemLoader(TEMPLATES))
+    env.globals["v"] = asset_version()
     env.filters["dmy"] = lambda iso: datetime.strptime(iso, "%Y-%m-%d").strftime("%d.%m.%Y")
     data = load_json("site.json")
     projects = load_json("projects.json")

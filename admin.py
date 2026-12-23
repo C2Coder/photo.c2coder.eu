@@ -206,30 +206,28 @@ def process_album(slug: str, zip_key: str) -> None:
 
 BASE = """
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-accent="red">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Photo admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/css/site.css">
+<link rel="stylesheet" href="/static/c2/c2.css">
+<script src="/static/c2/c2.js"></script>
 <style>
-  :root { color-scheme: dark; }
-  .admin-wrap { max-width: 860px; margin: 0 auto; padding: 40px 28px 80px; }
+  .admin-wrap { width: 100%; max-width: 908px; margin: 0 auto; padding: 32px 24px 80px; }
   .admin-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 34px 0 20px; flex-wrap: wrap; }
   .admin-head:first-child { margin-top: 0; }
-  .admin-head h1, .admin-head h2 { font-size: 1.8rem; margin: 0; }
+  .admin-head h1, .admin-head h2 { margin: 0; font: 800 26px/1.2 var(--sans); letter-spacing: -.01em; text-transform: none; color: var(--ink); }
+  .side .btn { padding: 5px 12px; }
   .field { margin-bottom: 18px; }
   .field label {
-    display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--ink-faint); margin-bottom: 6px;
+    display: block; font: 500 12.5px var(--mono);
+    color: var(--mute); margin-bottom: 6px;
   }
   .field input[type=text], .field input[type=date], .field input[type=file], .field textarea, .field select {
     width: 100%; font-family: var(--sans); font-size: .95rem; padding: 10px 12px;
-    border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
+    border: 1px solid var(--mute); background: var(--field); color: var(--ink);
   }
   .field textarea { resize: vertical; min-height: 70px; }
   .field textarea.code { font-family: var(--mono); font-size: .8rem; min-height: 520px; }
@@ -242,40 +240,42 @@ BASE = """
   .image-card { cursor: grab; }
   .image-card.dragging { opacity: .35; }
   .image-card.new { border-style: dashed; border-color: var(--accent); }
-  .image-card img { display: block; width: 110px; height: 110px; object-fit: contain; margin-bottom: 6px; background: var(--paper-2, rgba(255,255,255,.04)); }
+  .image-card img { display: block; width: 110px; height: 110px; object-fit: contain; margin-bottom: 6px; background: var(--line2); }
   .card-tools { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .card-tools .mv { font-family: var(--mono); background: none; border: 1px solid var(--line); color: var(--ink); padding: 0 7px; cursor: pointer; }
   .card-tools .mv:hover { border-color: var(--accent); color: var(--accent); }
-  .image-card label { display: flex; align-items: center; gap: 6px; justify-content: center; margin-top: 4px; color: var(--ink-soft); text-transform: none; letter-spacing: 0; }
+  .image-card label { display: flex; align-items: center; gap: 6px; justify-content: center; margin-top: 4px; color: var(--mute); text-transform: none; letter-spacing: 0; }
   .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 6px; margin-top: 8px; }
   .thumbs img { width: 100%; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--line); }
   .flash { font-family: var(--mono); font-size: .8rem; color: var(--accent); margin: 10px 0 20px; }
-  .danger { border-color: var(--accent); color: var(--accent); }
-  .danger:hover { background: var(--accent); color: var(--accent-contrast); }
+  .danger { border-color: var(--bad); color: var(--bad); }
+  .danger:hover { background: var(--bad); color: var(--paper); }
   progress { width: 100%; height: 10px; accent-color: var(--accent); }
 </style>
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap masthead-row">
-      <a href="{{ url_for('index') }}" class="wordmark">Photo admin<span class="wordmark-dot">.</span></a>
-      <div class="masthead-controls">
-        <a class="ctrl-btn" href="https://photo.c2coder.eu" target="_blank" rel="noopener">SITE</a>
-      </div>
+  <header class="bar">
+    <span class="crumb"><a href="{{ url_for('index') }}">Photo admin</a></span>
+    <div class="side">
+      <a class="btn" href="https://photo.c2coder.eu" target="_blank" rel="noopener">Site</a>
+      <button type="button" class="theme" id="theme" title="Light / dark theme" aria-label="Light / dark theme">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      </button>
     </div>
   </header>
-  <div class="admin-wrap">
+  <main class="admin-wrap">
     {{ body|safe }}
-  </div>
+  </main>
 </body>
 </html>
 """
 
 INDEX_BODY = """
-<p class="tag-label">Changes are pushed to GitHub, the site updates in about a minute.</p>
+<p class="small">Changes are pushed to GitHub, the site updates in about a minute.</p>
 <div class="admin-head">
   <h1>Rolls</h1>
-  <a class="btn btn-solid" href="{{ url_for('new_roll') }}">+ Add roll</a>
+  <a class="btn primary" href="{{ url_for('new_roll') }}">+ Add roll</a>
 </div>
 {% for p in rolls %}
 <div class="row">
@@ -283,18 +283,18 @@ INDEX_BODY = """
     {% if p.image %}<img src="{{ cdn }}/rolls/{{ p.slug }}/thumb/{{ p.image }}" alt="">{% endif %}
     <div>
       <strong>{{ p.title }}</strong><br>
-      <span class="tag-label">{{ p.slug }} · {{ p.date|dmy }} · {{ p.images|length }} photos{% if p.album %} · album {{ p.album }}{% endif %}</span>
+      <span class="small">{{ p.slug }} · {{ p.date|dmy }} · {{ p.images|length }} photos{% if p.album %} · album {{ p.album }}{% endif %}</span>
     </div>
   </div>
   <div class="row-actions">
-    <a class="btn btn-line" href="{{ url_for('edit_roll', slug=p.slug) }}">Edit</a>
+    <a class="btn" href="{{ url_for('edit_roll', slug=p.slug) }}">Edit</a>
   </div>
 </div>
-{% else %}<p class="tag-label">No rolls yet.</p>{% endfor %}
+{% else %}<p class="small">No rolls yet.</p>{% endfor %}
 
 <div class="admin-head">
   <h2>Albums</h2>
-  <a class="btn btn-solid" href="{{ url_for('new_album') }}">+ Add album</a>
+  <a class="btn primary" href="{{ url_for('new_album') }}">+ Add album</a>
 </div>
 {% for a in albums %}
 <div class="row">
@@ -302,26 +302,26 @@ INDEX_BODY = """
     {% if a.images %}<img src="{{ cdn }}/albums/{{ a.slug }}/thumb/{{ a.images[0] }}" alt="">{% endif %}
     <div>
       <strong>{{ a.title }}</strong><br>
-      <span class="tag-label">{{ a.slug }} · {{ a.date|dmy }} · {{ a.images|length }} photos</span>
+      <span class="small">{{ a.slug }} · {{ a.date|dmy }} · {{ a.images|length }} photos</span>
     </div>
   </div>
   <div class="row-actions">
-    {% if a.images %}<a class="btn btn-line" href="https://photo.c2coder.eu/albums/{{ a.slug }}/" target="_blank" rel="noopener">View</a>{% endif %}
-    <a class="btn btn-line" href="{{ url_for('edit_album', slug=a.slug) }}">Edit</a>
+    {% if a.images %}<a class="btn" href="https://photo.c2coder.eu/albums/{{ a.slug }}/" target="_blank" rel="noopener">View</a>{% endif %}
+    <a class="btn" href="{{ url_for('edit_album', slug=a.slug) }}">Edit</a>
   </div>
 </div>
-{% else %}<p class="tag-label">No albums yet.</p>{% endfor %}
+{% else %}<p class="small">No albums yet.</p>{% endfor %}
 
 <div class="admin-head">
   <h2>Site</h2>
-  <a class="btn btn-line" href="{{ url_for('edit_site') }}">Edit texts</a>
+  <a class="btn" href="{{ url_for('edit_site') }}">Edit texts</a>
 </div>
 """
 
 ROLL_BODY = """
 <div class="admin-head">
   <h1>{{ "Edit roll" if roll else "Add roll" }}</h1>
-  <a class="btn btn-line" href="{{ url_for('index') }}">&larr; Back</a>
+  <a class="btn" href="{{ url_for('index') }}">&larr; Back</a>
 </div>
 {% if error %}<p class="flash">{{ error }}</p>{% endif %}
 <form method="post" id="rollForm">
@@ -363,7 +363,7 @@ ROLL_BODY = """
   <p class="flash" id="upStatus"></p>
   {% endif %}
 
-  <button class="btn btn-solid" type="submit">{{ "Save" if roll else "Create roll, then add images" }}</button>
+  <button class="btn primary" type="submit">{{ "Save" if roll else "Create roll, then add images" }}</button>
 </form>
 
 {% if roll %}
@@ -447,7 +447,7 @@ document.getElementById("rollForm").addEventListener("submit", async function (e
 
 <div class="admin-head"><h2>Delete roll</h2></div>
 <form method="post" action="{{ url_for('delete_roll', slug=roll.slug) }}" onsubmit="return confirm('Delete this roll and its images?');">
-  <button class="btn btn-line danger" type="submit">Delete roll</button>
+  <button class="btn danger" type="submit">Delete roll</button>
 </form>
 {% endif %}
 """
@@ -455,7 +455,7 @@ document.getElementById("rollForm").addEventListener("submit", async function (e
 ALBUM_BODY = """
 <div class="admin-head">
   <h1>{{ "Edit album" if album else "Add album" }}</h1>
-  <a class="btn btn-line" href="{{ url_for('index') }}">&larr; Back</a>
+  <a class="btn" href="{{ url_for('index') }}">&larr; Back</a>
 </div>
 {% if error %}<p class="flash">{{ error }}</p>{% endif %}
 <form method="post">
@@ -466,12 +466,12 @@ ALBUM_BODY = """
   <div class="field"><label>Title</label><input type="text" name="title" value="{{ album.title }}" required></div>
   <div class="field"><label>Place</label><input type="text" name="place" value="{{ album.place }}"></div>
   <div class="field"><label>Description</label><textarea name="description">{{ album.description }}</textarea></div>
-  <button class="btn btn-solid" type="submit">{{ "Save" if album else "Create album, then upload zip" }}</button>
+  <button class="btn primary" type="submit">{{ "Save" if album else "Create album, then upload zip" }}</button>
 </form>
 
 {% if album %}
 <div class="admin-head"><h2>Photos</h2></div>
-<p class="tag-label">
+<p class="small">
   {% if album.images %}{{ album.images|length }} photos, zip {{ (album.zip_size / 1e6)|round|int }} MB.
   Uploading a new zip replaces all of them.{% else %}No photos yet.{% endif %}
   Link the album to a roll from the roll's edit page.
@@ -480,7 +480,7 @@ ALBUM_BODY = """
   <label>Zip with .jpg files</label>
   <input type="file" id="zip" accept=".zip,application/zip">
 </div>
-<button class="btn btn-solid" type="button" id="zipUpload">Upload zip</button>
+<button class="btn primary" type="button" id="zipUpload">Upload zip</button>
 <progress id="bar" value="0" max="1" hidden></progress>
 <p class="flash" id="upStatus"></p>
 {% if album.images %}
@@ -534,7 +534,7 @@ document.getElementById("zipUpload").addEventListener("click", async function ()
 
 <div class="admin-head"><h2>Delete album</h2></div>
 <form method="post" action="{{ url_for('delete_album', slug=album.slug) }}" onsubmit="return confirm('Delete this album, its photos and zip?');">
-  <button class="btn btn-line danger" type="submit">Delete album</button>
+  <button class="btn danger" type="submit">Delete album</button>
 </form>
 {% endif %}
 """
@@ -542,12 +542,12 @@ document.getElementById("zipUpload").addEventListener("click", async function ()
 SITE_BODY = """
 <div class="admin-head">
   <h1>Site texts</h1>
-  <a class="btn btn-line" href="{{ url_for('index') }}">&larr; Back</a>
+  <a class="btn" href="{{ url_for('index') }}">&larr; Back</a>
 </div>
 {% if error %}<p class="flash">{{ error }}</p>{% endif %}
 <form method="post">
   <div class="field"><label>site.json</label><textarea class="code" name="json">{{ text }}</textarea></div>
-  <button class="btn btn-solid" type="submit">Save</button>
+  <button class="btn primary" type="submit">Save</button>
 </form>
 """
 

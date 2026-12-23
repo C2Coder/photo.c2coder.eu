@@ -1,24 +1,3 @@
-document.getElementById("year").textContent = new Date().getFullYear();
-
-function currentTheme() { return document.documentElement.getAttribute("data-theme"); }
-function paintThemeButton() {
-  document.getElementById("themeToggle").textContent = currentTheme() === "dark" ? "LIGHT" : "DARK";
-}
-paintThemeButton();
-document.getElementById("themeToggle").addEventListener("click", function () {
-  var next = currentTheme() === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("theme", next);
-  paintThemeButton();
-});
-
-var overlay = document.getElementById("navOverlay");
-document.getElementById("menuToggle").addEventListener("click", function () { overlay.classList.add("open"); });
-document.getElementById("menuClose").addEventListener("click", function () { overlay.classList.remove("open"); });
-overlay.querySelectorAll("a").forEach(function (link) {
-  link.addEventListener("click", function () { overlay.classList.remove("open"); });
-});
-
 var lightbox = document.getElementById("lightbox");
 var lightboxImg = document.getElementById("lightboxImg");
 var lightboxThumbs = document.getElementById("lightboxThumbs");
