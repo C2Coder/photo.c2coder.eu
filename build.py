@@ -56,9 +56,11 @@ def write_album(env: Environment, site: dict, album: dict, base: str) -> None:
     cdn = site["cdn"]
     url = f"{base}/albums/{album['slug']}/"
     images = [f"{cdn}/albums/{album['slug']}/{name}" for name in album["images"]]
-    description = album.get("description") or f"{len(images)} photos from {album['title']}, {album.get('place', '')} ({album['date']})."
+    day = datetime.strptime(album["date"], "%Y-%m-%d")
+    where = f", {album['place']}" if album.get("place") else ""
+    description = album.get("description") or f"{len(images)} photos from {album['title']}{where}, {day.day} {day:%B %Y}. Browse the full gallery or download all photos at once."
     seo = {
-        "title": f"{album['title']} - C2Coder Photo album",
+        "title": f"{album['title']} {day.year} - {len(images)} photos | {site['title']}",
         "description": description,
         "url": url,
         "type": "website",
@@ -127,8 +129,8 @@ def build() -> None:
         for p in projects["projects"]
     ]
     seo = {
-        "title": "C2Coder Photo - Event Photography from Czechia",
-        "description": "C2Coder photo portfolio: event photography from Trutnov, Brno and across Czechia - maker faires, exhibitions, races and nature. Photos by C2Coder.",
+        "title": f"Event photography in Trutnov and Brno, Czechia | {site['title']}",
+        "description": "Event photographer from Czechia. Photo galleries of maker faires, exhibitions, races and nature from Trutnov, Brno and beyond, by photo.c2c.",
         "url": base + "/",
         "type": "website",
         "image": covers[0]["contentUrl"] if covers else None,
@@ -142,7 +144,7 @@ def build() -> None:
                     "name": site["title"],
                     "url": base + "/",
                     "inLanguage": "en",
-                    "alternateName": ["photo c2coder", "c2coder photo"],
+                    "alternateName": ["C2Coder Photo", "photo.c2coder.eu"],
                     "publisher": {"@id": base + "/#person"},
                 },
                 {
