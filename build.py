@@ -86,6 +86,21 @@ def write_album(env: Environment, site: dict, album: dict, base: str) -> None:
     )
 
 
+def write_llms(base: str, site: dict, description: str, projects: list[dict], albums: list[dict]) -> None:
+    """llms.txt: the site in plain markdown for AI assistants, see llmstxt.org."""
+    contact = site["shared"]["contact"]
+    lines = [f"# {site['title']}", "", f"> {description}", "", *site["about"], ""]
+    if albums:
+        lines += ["## Albums", ""]
+        lines += [f"- [{a['title']}]({base}/albums/{a['slug']}/): {len(a['images'])} photos, {a['place']}, {a['date']}" for a in albums]
+        lines.append("")
+    lines += ["## Selected work", ""]
+    lines += [f"- [{p['title']}]({base}/#portfolio): {p['place']}, {p['date']}. {p['description']}".strip() for p in projects]
+    lines += ["", "## Contact", "", f"- Email: {contact['photo']}", f"- [Instagram]({contact['instagram']})",
+              f"- [C2Coder]({site['hero']['secondary']['href']}): main site of the photographer", ""]
+    (DIST / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
 def build() -> None:
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -129,8 +144,8 @@ def build() -> None:
         for p in projects["projects"]
     ]
     seo = {
-        "title": f"Event photography in Trutnov and Brno, Czechia | {site['title']}",
-        "description": "Event photographer from Czechia. Photo galleries of maker faires, exhibitions, races and nature from Trutnov, Brno and beyond, by photo.c2c.",
+        "title": f"Event photography in Trutnov, Czechia | {site['title']}",
+        "description": "Event photographer from Trutnov, Czechia. Photo galleries of races, exhibitions, maker faires and nature, by photo.c2c.",
         "url": base + "/",
         "type": "website",
         "image": covers[0]["contentUrl"] if covers else None,
@@ -173,6 +188,7 @@ def build() -> None:
     for album in albums:
         write_album(env, site, album, base)
 
+    write_llms(base, site, seo["description"], projects["projects"], albums)
     write_seo_files(base, ["/"] + [f"/albums/{a['slug']}/" for a in albums])
 
     c_name = ROOT / "CNAME"
