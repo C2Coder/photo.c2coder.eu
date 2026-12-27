@@ -206,12 +206,14 @@ def process_album(slug: str, zip_key: str) -> None:
 
 BASE = """
 <!DOCTYPE html>
-<html lang="en" data-accent="red">
+<html lang="en" data-accent="red" data-logo="photo">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Photo admin</title>
+<link rel="icon" href="/static/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="/static/c2/c2.css">
 <script src="/static/c2/c2.js"></script>
 <style>

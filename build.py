@@ -180,8 +180,7 @@ def build() -> None:
     static = ROOT / "static"
     if static.exists():
         shutil.copytree(static, DIST / "static", dirs_exist_ok=True)
-        if (static / "favicon.ico").exists():
-            shutil.copy2(static / "favicon.ico", DIST / "favicon.ico")
+        shutil.copy2(static / "icons" / "favicon.ico", DIST / "favicon.ico")
 
 
 def serve() -> None:
